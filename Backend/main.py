@@ -14,11 +14,16 @@ from portal import router as portal_router
 from support import router as support_router
 
 app = FastAPI(title="CampusPulse API", version="1.0.0")
+hosted = os.getenv("VERCEL") == "1"
+prefix = "/api" if hosted else ""
 origins = {
     origin.strip().rstrip("/") for origin in os.getenv(
-        "FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+        "FRONTEND_ORIGINS", "" if hosted else "http://localhost:3000,http://127.0.0.1:3000"
     ).split(",") if origin.strip()
 }
+if hosted:
+    origins.update(f"https://{os.environ[key]}" for key in
+                   ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL") if os.getenv(key))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=sorted(origins),
@@ -54,14 +59,11 @@ async def unavailable(request: Request, exc: OperationalError):
     return JSONResponse({"detail": "Database unavailable."}, status_code=503)
 
 
-@app.get("/health", tags=["Service"])
+@app.get(prefix + "/health", tags=["Service"])
 def health(db: DB):
     db.execute(text("SELECT 1"))
     return {"status": "ok"}
 
 
-app.include_router(auth_router)
-app.include_router(complaints_router)
-app.include_router(messages_router)
-app.include_router(portal_router)
-app.include_router(support_router)
+for router in (auth_router, complaints_router, messages_router, portal_router, support_router):
+    app.include_router(router, prefix=prefix)

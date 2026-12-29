@@ -21,8 +21,13 @@ def database_url():
     return url
 
 
-engine = create_engine(database_url(), pool_pre_ping=True, hide_parameters=True,
-                       connect_args={"connect_timeout": 5})
+# Keep the number of connections per function instance small on a pooled Postgres URL.
+hosted = os.getenv("VERCEL") == "1"
+engine = create_engine(
+    database_url(), pool_pre_ping=True, hide_parameters=True,
+    connect_args={"connect_timeout": 10, "prepare_threshold": None} if hosted else {"connect_timeout": 5},
+    **({"pool_size": 2, "max_overflow": 2} if hosted else {}),
+)
 
 
 def get_db():

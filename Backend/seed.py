@@ -12,9 +12,12 @@ from room_categories import ROOM_CATEGORIES
 hasher = PasswordHasher()
 
 
-def seed(password: str):
-    if not 12 <= len(password) <= 512:
+def seed(password: str = "", *, account_hashes: dict[str, str] | None = None):
+    if account_hashes is None and not 12 <= len(password) <= 512:
         raise ValueError("Choose a demo password between 12 and 512 characters.")
+
+    def initial_hash(email):
+        return hasher.hash(password) if account_hashes is None else account_hashes[email]
 
     with engine.begin() as conn:
         def account(name, email, role):
@@ -28,12 +31,12 @@ def seed(password: str):
                 # Only provision the dummy password markers shipped in the SQL dump.
                 if row["password_hash"] in {f"hashed_pass_{i}" for i in range(1, 7)}:
                     conn.execute(text("UPDATE users SET password_hash = :hash WHERE id = :id"),
-                                 {"hash": hasher.hash(password), "id": row["id"]})
+                                 {"hash": initial_hash(email), "id": row["id"]})
                 return row["id"]
             return conn.scalar(text("""
                 INSERT INTO users(full_name, email, role, password_hash)
                 VALUES (:name, :email, :role, :hash) RETURNING id
-            """), {**values, "hash": hasher.hash(password)})
+            """), {**values, "hash": initial_hash(email)})
 
         for category in sorted({name for choices in ROOM_CATEGORIES.values() for name in choices}):
             conn.execute(text("""

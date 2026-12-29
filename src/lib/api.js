@@ -80,15 +80,40 @@ export function useApi(path, interval = 0) {
   return { ...(path && result.path === path ? result : {}), refresh, update };
 }
 
-export function readImage(file) {
+// A ticket can return four base64 images in a single Vercel Function response.
+async function resizeForHosting(file) {
+  const image = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    let scale = Math.min(1, 1800 / Math.max(image.width, image.height));
+    for (let attempt = 0; attempt < 6; attempt++) {
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const photo = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.84));
+      if (photo?.size && photo.size <= 700 * 1024) return photo;
+      scale *= 0.75;
+    }
+    throw new Error("Could not compress the photo. Choose a smaller image.");
+  } finally {
+    image.close();
+  }
+}
+
+export async function readImage(file) {
   if (!file?.size) return null;
   if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 3 * 1024 * 1024) {
     throw new Error("Choose a PNG or JPEG up to 3 MB.");
   }
+  const photo = process.env.NEXT_PUBLIC_HOSTED_MEDIA === "1" && file.size > 700 * 1024
+    ? await resizeForHosting(file) : file;
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
     reader.onerror = () => reject(new Error("Could not read the selected image."));
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(photo);
   });
 }

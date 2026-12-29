@@ -14,7 +14,7 @@ from database import get_db
 
 router = APIRouter(tags=["Sessions"])
 COOKIE = "campuspulse_session"
-SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+SECURE = os.getenv("VERCEL") == "1" or os.getenv("COOKIE_SECURE", "false").lower() == "true"
 LIFETIME = 8 * 60 * 60
 hasher = PasswordHasher()
 dummy_hash = hasher.hash(secrets.token_hex(32))

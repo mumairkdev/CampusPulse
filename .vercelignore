@@ -1,0 +1,13 @@
+.env*
+**/.env*
+Backend/.venv/
+Backend/.local/
+**/__pycache__/
+**/*.pyc
+Backend/test.js
+database/campuspulse_postgres.sql
+docs/
+output/
+tmp/
+RUNNINGS.txt
+*.pdf
