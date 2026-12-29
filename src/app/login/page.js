@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRouter } from "next/navigation";
+import { api, sessionChanged } from "@/lib/api";
 import { useState } from "react";
 import {
   GraduationCap,
@@ -12,7 +12,6 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  Building2,
 } from "lucide-react";
 
 const roles = [
@@ -40,7 +39,27 @@ export default function LoginPage() {
   const [selectedRole, setSelectedRole] = useState("student");
   const [showPassword, setShowPassword] = useState(false);
 
-  const router = useRouter();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function login(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form = new FormData(event.currentTarget);
+    setError("");
+    setBusy(true);
+    try {
+      const user = await api("/login", {
+        method: "POST",
+        body: { email: form.get("email"), password: form.get("password"), role: selectedRole },
+      });
+      sessionChanged();
+      window.location.replace("/" + user.role);
+    } catch (error) {
+      setError(error.message);
+      setBusy(false);
+    }
+  }
 
   const activeRole = roles.find((role) => role.id === selectedRole);
 
@@ -121,7 +140,10 @@ export default function LoginPage() {
                       <button
                         key={role.id}
                         type="button"
+                        disabled={busy}
+                        aria-pressed={isActive}
                         onClick={() => {
+                          setError("");
                           setSelectedRole(role.id);
                           setShowPassword(false);
                         }}
@@ -149,46 +171,30 @@ export default function LoginPage() {
                     {activeRole.description}
                   </p>
 
-                  <form
-className="mt-4 space-y-3"                    onSubmit={(event) => {
-                      event.preventDefault();
-
-                      if (selectedRole === "student") {
-                        router.push("/student");
-                      } else if (selectedRole === "faculty") {
-                        router.push("/faculty");
-                      } else if (selectedRole === "management") {
-                        router.push("/management");
-                      }
-                    }}
-                  >
+                  <form className="mt-4 space-y-3" onSubmit={login}>
+                    {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-slate-700">
-                        {selectedRole === "student"
-                          ? "Student ID / University Email"
-                          : selectedRole === "faculty"
-                          ? "Faculty ID / University Email"
-                          : "Management Email"}
+                      <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-700">
+                        University Email
                       </label>
 
                       <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 transition focus-within:border-[#22A957] focus-within:ring-2 focus-within:ring-[#22A957]/10">
                         <Mail size={18} className="text-slate-400" />
 
                         <input
-                          type="text"
+                          id="email"
+                          name="email"
+                          type="email"
+                          autoComplete="username"
                           required
-                          placeholder={
-                            selectedRole === "student"
-                              ? "Enter your Student ID"
-                              : "Enter your university email"
-                          }
+                          placeholder="Enter your university email"
                           className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-slate-700">
+                      <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
                         Password
                       </label>
 
@@ -197,6 +203,9 @@ className="mt-4 space-y-3"                    onSubmit={(event) => {
 
                         <input
                           type={showPassword ? "text" : "password"}
+                          name="password"
+                          id="password"
+                          autoComplete="current-password"
                           required
                           placeholder="Enter your password"
                           className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400"
@@ -205,6 +214,7 @@ className="mt-4 space-y-3"                    onSubmit={(event) => {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? "Hide password" : "Show password"}
                           className="text-slate-400 transition hover:text-slate-600"
                         >
                           {showPassword ? (
@@ -218,9 +228,10 @@ className="mt-4 space-y-3"                    onSubmit={(event) => {
 
                     <button
                       type="submit"
+                      disabled={busy}
                       className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#22A957] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-green-900/10 transition hover:bg-[#168447] active:scale-[0.99]"
                     >
-                      Sign In
+                      {busy ? "Signing in…" : "Sign In"}
                       <ArrowRight size={18} />
                     </button>
                   </form>

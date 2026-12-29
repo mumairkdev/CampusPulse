@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 
-export default function DashboardSidebar() {
+export default function DashboardSidebar({ logout, openPanel }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -54,7 +54,7 @@ export default function DashboardSidebar() {
           icon: LayoutDashboard,
         },
         {
-          name: "My Complaints",
+          name: isFaculty ? "All Complaints" : "My Complaints",
           href: isFaculty
             ? "/faculty/complaints"
             : "/student/complaints",
@@ -142,30 +142,32 @@ export default function DashboardSidebar() {
             </nav>
 
             <div className="mt-4 space-y-2 border-t border-slate-100 pt-4">
-              <Link
-                href="#"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-[#EAF7EF]"
+              <button
+                type="button"
+                onClick={() => { setMenuOpen(false); openPanel("Help"); }}
+                className="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-[#EAF7EF]"
               >
                 <CircleHelp size={19} />
                 Help & Support
-              </Link>
+              </button>
 
-              <Link
-                href="#"
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-[#EAF7EF]"
+              <button
+                type="button"
+                onClick={() => { setMenuOpen(false); openPanel("Settings"); }}
+                className="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-[#EAF7EF]"
               >
                 <Settings size={19} />
                 Settings
-              </Link>
+              </button>
 
-              <Link
-                href="/login"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50"
+              <button
+                type="button"
+                onClick={() => { setMenuOpen(false); logout(); }}
+                className="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50"
               >
                 <LogOut size={19} />
                 Sign Out
-              </Link>
+              </button>
             </div>
           </div>
         )}
@@ -220,29 +222,32 @@ export default function DashboardSidebar() {
         </nav>
 
         <div className="space-y-2 border-t border-slate-100 pt-5">
-          <Link
-            href="#"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-[#EAF7EF] hover:text-[#168447]"
+          <button
+            type="button"
+            onClick={() => { setMenuOpen(false); openPanel("Help"); }}
+            className="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-[#EAF7EF] hover:text-[#168447]"
           >
             <CircleHelp size={19} />
             Help & Support
-          </Link>
+          </button>
 
-          <Link
-            href="#"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-[#EAF7EF] hover:text-[#168447]"
+          <button
+            type="button"
+            onClick={() => { setMenuOpen(false); openPanel("Settings"); }}
+            className="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-[#EAF7EF] hover:text-[#168447]"
           >
             <Settings size={19} />
             Settings
-          </Link>
+          </button>
 
-          <Link
-            href="/login"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+          <button
+            type="button"
+            onClick={() => { setMenuOpen(false); logout(); }}
+            className="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
           >
             <LogOut size={19} />
             Sign Out
-          </Link>
+          </button>
         </div>
       </aside>
     </>

@@ -4,6 +4,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@layer components {
+  .portal-field {
+    @apply mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-700 outline-none focus:border-[#22A957] focus:ring-2 focus:ring-green-100;
+  }
+  .portal-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#168447] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .portal-card {
+    @apply min-w-0 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm;
+  }
+}
+
 html {
   height: 100%;
 }
@@ -20,12 +32,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
 
 @theme inline {
   --font-heading: var(--font-geist-sans);
