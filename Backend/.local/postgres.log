@@ -1,0 +1,292 @@
+2026-12-28 23:58:07.823 PKT [10788] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-28 23:58:07.828 PKT [10788] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-28 23:58:07.950 PKT [9928] LOG:  database system was shut down at 2026-12-28 23:57:32 PKT
+2026-12-28 23:58:07.969 PKT [10788] LOG:  database system is ready to accept connections
+2026-12-29 00:03:07.949 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:05:04.216 PKT [17944] LOG:  checkpoint complete: wrote 1077 buffers (6.6%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=115.931 s, sync=0.238 s, total=116.268 s; sync files=349, longest=0.017 s, average=0.001 s; distance=5239 kB, estimate=5239 kB; lsn=0/1D06778, redo lsn=0/1D066E8
+2026-12-29 00:13:07.246 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:13:07.785 PKT [17944] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.526 s, sync=0.005 s, total=0.539 s; sync files=5, longest=0.002 s, average=0.001 s; distance=2 kB, estimate=4715 kB; lsn=0/1D072C0, redo lsn=0/1D07268
+2026-12-29 00:17:45.697 PKT [7640] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:18:07.780 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:18:15.109 PKT [17944] LOG:  checkpoint complete: wrote 68 buffers (0.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=7.287 s, sync=0.033 s, total=7.330 s; sync files=47, longest=0.004 s, average=0.001 s; distance=393 kB, estimate=4283 kB; lsn=0/1D699C0, redo lsn=0/1D69930
+2026-12-29 00:23:07.116 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:23:07.442 PKT [17944] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.315 s, sync=0.004 s, total=0.326 s; sync files=1, longest=0.004 s, average=0.004 s; distance=24 kB, estimate=3857 kB; lsn=0/1D6FB58, redo lsn=0/1D6FB00
+2026-12-29 00:28:07.442 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:28:11.461 PKT [17944] LOG:  checkpoint complete: wrote 37 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.993 s, sync=0.018 s, total=4.019 s; sync files=30, longest=0.001 s, average=0.001 s; distance=60 kB, estimate=3478 kB; lsn=0/1D7EEF8, redo lsn=0/1D7EEA0
+2026-12-29 00:33:07.465 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:34:01.866 PKT [17944] LOG:  checkpoint complete: wrote 497 buffers (3.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=54.367 s, sync=0.020 s, total=54.401 s; sync files=29, longest=0.004 s, average=0.001 s; distance=3939 kB, estimate=3939 kB; lsn=0/2157E88, redo lsn=0/2157DF8
+2026-12-29 00:38:07.874 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:38:13.353 PKT [17944] LOG:  checkpoint complete: wrote 51 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.431 s, sync=0.034 s, total=5.479 s; sync files=37, longest=0.008 s, average=0.001 s; distance=261 kB, estimate=3571 kB; lsn=0/2199358, redo lsn=0/2199300
+2026-12-29 00:38:27.508 PKT [2988] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:38:27.509 PKT [11816] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:38:27.509 PKT [4280] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:38:27.509 PKT [2936] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:43:07.345 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:43:10.078 PKT [17944] LOG:  checkpoint complete: wrote 25 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.712 s, sync=0.012 s, total=2.734 s; sync files=16, longest=0.002 s, average=0.001 s; distance=105 kB, estimate=3225 kB; lsn=0/21B3990, redo lsn=0/21B3938
+2026-12-29 00:48:07.066 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:48:10.742 PKT [17944] LOG:  checkpoint complete: wrote 34 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.655 s, sync=0.012 s, total=3.676 s; sync files=19, longest=0.001 s, average=0.001 s; distance=151 kB, estimate=2917 kB; lsn=0/21D98F0, redo lsn=0/21D9898
+2026-12-29 00:50:55.088 PKT [10304] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:50:55.088 PKT [15500] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:50:55.088 PKT [15212] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:50:55.088 PKT [16476] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 00:53:07.744 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:53:11.012 PKT [17944] LOG:  checkpoint complete: wrote 29 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.242 s, sync=0.017 s, total=3.268 s; sync files=24, longest=0.004 s, average=0.001 s; distance=155 kB, estimate=2641 kB; lsn=0/2200718, redo lsn=0/22006C0
+2026-12-29 00:58:07.026 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 00:58:10.431 PKT [17944] LOG:  checkpoint complete: wrote 31 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.382 s, sync=0.014 s, total=3.406 s; sync files=18, longest=0.003 s, average=0.001 s; distance=176 kB, estimate=2395 kB; lsn=0/222CB40, redo lsn=0/222CAB0
+2026-12-29 01:03:07.425 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:03:07.534 PKT [17944] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.098 s, sync=0.002 s, total=0.110 s; sync files=1, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=2155 kB; lsn=0/222CD88, redo lsn=0/222CD30
+2026-12-29 01:03:22.472 PKT [11716] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:03:22.472 PKT [9548] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:03:22.473 PKT [13648] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:03:22.473 PKT [18336] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:08:07.533 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:08:16.775 PKT [17944] LOG:  checkpoint complete: wrote 84 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=9.187 s, sync=0.039 s, total=9.243 s; sync files=62, longest=0.002 s, average=0.001 s; distance=448 kB, estimate=1985 kB; lsn=0/229D180, redo lsn=0/229D128
+2026-12-29 01:13:07.779 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:13:12.722 PKT [17944] LOG:  checkpoint complete: wrote 46 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.902 s, sync=0.030 s, total=4.944 s; sync files=47, longest=0.002 s, average=0.001 s; distance=265 kB, estimate=1813 kB; lsn=0/22DF820, redo lsn=0/22DF790
+2026-12-29 01:19:18.295 PKT [19048] FATAL:  password authentication failed for user "campuspulse"
+2026-12-29 01:19:18.295 PKT [19048] DETAIL:  Connection matched file "C:/Umair/CampusPulse/CampusPulse/Backend/.local/pgdata/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            scram-sha-256"
+2026-12-29 01:20:26.851 PKT [18092] FATAL:  password authentication failed for user "campuspulse"
+2026-12-29 01:20:26.851 PKT [18092] DETAIL:  Connection matched file "C:/Umair/CampusPulse/CampusPulse/Backend/.local/pgdata/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            scram-sha-256"
+2026-12-29 01:20:41.101 PKT [18936] FATAL:  password authentication failed for user "campuspulse"
+2026-12-29 01:20:41.101 PKT [18936] DETAIL:  Connection matched file "C:/Umair/CampusPulse/CampusPulse/Backend/.local/pgdata/pg_hba.conf" line 115: "host    all             all             127.0.0.1/32            scram-sha-256"
+2026-12-29 01:28:07.738 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:29:03.741 PKT [17944] LOG:  checkpoint complete: wrote 519 buffers (3.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=55.964 s, sync=0.026 s, total=56.004 s; sync files=41, longest=0.004 s, average=0.001 s; distance=4038 kB, estimate=4038 kB; lsn=0/2A9A3C8, redo lsn=0/26D1258
+2026-12-29 01:30:35.879 PKT [6332] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:30:35.879 PKT [14656] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:30:35.879 PKT [5272] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:30:35.879 PKT [15484] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:30:35.880 PKT [16356] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:33:07.747 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:33:34.307 PKT [17944] LOG:  checkpoint complete: wrote 244 buffers (1.5%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=26.529 s, sync=0.022 s, total=26.560 s; sync files=31, longest=0.004 s, average=0.001 s; distance=3975 kB, estimate=4032 kB; lsn=0/2AB3000, redo lsn=0/2AB2F70
+2026-12-29 01:36:32.266 PKT [18932] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:36:32.266 PKT [15504] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:36:32.267 PKT [8628] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:36:32.267 PKT [7808] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:36:32.267 PKT [19200] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:38:07.310 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:38:09.520 PKT [17944] LOG:  checkpoint complete: wrote 20 buffers (0.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.187 s, sync=0.014 s, total=2.210 s; sync files=23, longest=0.001 s, average=0.001 s; distance=39 kB, estimate=3633 kB; lsn=0/2ABF578, redo lsn=0/2ABCB70
+2026-12-29 01:42:01.617 PKT [16356] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:42:01.617 PKT [2484] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:42:01.617 PKT [2228] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:42:01.617 PKT [8752] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:42:01.617 PKT [1944] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:43:07.515 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:43:11.706 PKT [17944] LOG:  checkpoint complete: wrote 38 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.147 s, sync=0.031 s, total=4.191 s; sync files=53, longest=0.004 s, average=0.001 s; distance=191 kB, estimate=3288 kB; lsn=0/2AECAB0, redo lsn=0/2AECA58
+2026-12-29 01:48:07.712 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:48:11.465 PKT [17944] LOG:  checkpoint complete: wrote 34 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.720 s, sync=0.024 s, total=3.753 s; sync files=29, longest=0.004 s, average=0.001 s; distance=41 kB, estimate=2964 kB; lsn=0/2AF6F98, redo lsn=0/2AF6F08
+2026-12-29 01:53:07.460 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:53:07.570 PKT [17944] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.098 s, sync=0.003 s, total=0.111 s; sync files=2, longest=0.002 s, average=0.002 s; distance=4 kB, estimate=2668 kB; lsn=0/2AF8278, redo lsn=0/2AF8220
+2026-12-29 01:53:26.181 PKT [12120] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:53:26.181 PKT [6956] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:53:26.181 PKT [6112] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:53:26.181 PKT [19368] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:53:26.181 PKT [19216] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 01:58:07.576 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 01:58:11.070 PKT [17944] LOG:  checkpoint complete: wrote 32 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.456 s, sync=0.032 s, total=3.495 s; sync files=33, longest=0.006 s, average=0.001 s; distance=100 kB, estimate=2411 kB; lsn=0/2B13508, redo lsn=0/2B113F8
+2026-12-29 02:03:07.080 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 02:03:08.926 PKT [17944] LOG:  checkpoint complete: wrote 17 buffers (0.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.821 s, sync=0.018 s, total=1.847 s; sync files=20, longest=0.004 s, average=0.001 s; distance=14 kB, estimate=2171 kB; lsn=0/2B14CC8, redo lsn=0/2B14C70
+2026-12-29 02:06:55.640 PKT [5284] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:06:55.640 PKT [8012] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:06:55.641 PKT [18480] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:06:55.641 PKT [19096] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:06:55.641 PKT [14744] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:08:07.937 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 02:08:18.895 PKT [17944] LOG:  checkpoint complete: wrote 92 buffers (0.6%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=10.010 s, sync=0.941 s, total=10.958 s; sync files=51, longest=0.288 s, average=0.019 s; distance=573 kB, estimate=2011 kB; lsn=0/2BA4268, redo lsn=0/2BA41D8
+2026-12-29 02:12:22.569 PKT [3168] ERROR:  cannot truncate a table referenced in a foreign key constraint
+2026-12-29 02:12:22.569 PKT [3168] DETAIL:  Table "complaint_support" references "complaints".
+2026-12-29 02:12:22.569 PKT [3168] HINT:  Truncate table "complaint_support" at the same time, or use TRUNCATE ... CASCADE.
+2026-12-29 02:12:22.569 PKT [3168] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:12:34.113 PKT [3168] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:12:34.113 PKT [3168] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:12:35.432 PKT [3168] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:12:35.432 PKT [3168] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:12:36.713 PKT [3168] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:12:36.713 PKT [3168] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:12:37.761 PKT [3168] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:12:37.761 PKT [3168] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:12:38.401 PKT [3168] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:12:38.401 PKT [3168] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:12:52.363 PKT [13832] ERROR:  cannot truncate a table referenced in a foreign key constraint
+2026-12-29 02:12:52.363 PKT [13832] DETAIL:  Table "complaint_support" references "complaints".
+2026-12-29 02:12:52.363 PKT [13832] HINT:  Truncate table "complaint_support" at the same time, or use TRUNCATE ... CASCADE.
+2026-12-29 02:12:52.363 PKT [13832] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:13:07.906 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 02:13:16.810 PKT [17944] LOG:  checkpoint complete: wrote 82 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=8.871 s, sync=0.026 s, total=8.904 s; sync files=45, longest=0.001 s, average=0.001 s; distance=476 kB, estimate=1858 kB; lsn=0/2C1B590, redo lsn=0/2C1B500
+2026-12-29 02:18:07.822 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 02:18:16.001 PKT [17944] LOG:  checkpoint complete: wrote 74 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=8.144 s, sync=0.026 s, total=8.180 s; sync files=42, longest=0.004 s, average=0.001 s; distance=465 kB, estimate=1719 kB; lsn=0/2C8FBE0, redo lsn=0/2C8FB88
+2026-12-29 02:20:18.883 PKT [13832] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:20:18.883 PKT [13832] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:20:19.689 PKT [13832] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:20:19.689 PKT [13832] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:20:21.682 PKT [13832] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-12-29 02:20:21.682 PKT [13832] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:20:38.532 PKT [9884] ERROR:  cannot truncate a table referenced in a foreign key constraint
+2026-12-29 02:20:38.532 PKT [9884] DETAIL:  Table "complaint_support" references "complaints".
+2026-12-29 02:20:38.532 PKT [9884] HINT:  Truncate table "complaint_support" at the same time, or use TRUNCATE ... CASCADE.
+2026-12-29 02:20:38.532 PKT [9884] STATEMENT:  BEGIN;
+	
+	TRUNCATE TABLE notifications, complaint_feedback,
+	status_history, messages, complaints
+	RESTART IDENTITY;
+	
+	ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+	
+	COMMIT;
+2026-12-29 02:23:08.001 PKT [17944] LOG:  checkpoint starting: time
+2026-12-29 02:23:58.073 PKT [17944] LOG:  checkpoint complete: wrote 454 buffers (2.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=50.042 s, sync=0.018 s, total=50.073 s; sync files=27, longest=0.004 s, average=0.001 s; distance=3607 kB, estimate=3607 kB; lsn=0/3016BB8, redo lsn=0/3015A00
+2026-12-29 02:24:24.176 PKT [16820] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:24.185 PKT [15340] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:24.185 PKT [18072] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:24.186 PKT [9068] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:24.187 PKT [12416] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:27.613 PKT [9420] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:27.613 PKT [6468] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:27.617 PKT [3168] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:27.618 PKT [13832] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 02:24:27.620 PKT [9884] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 12:41:08.993 PKT [1784] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-29 12:41:08.994 PKT [1784] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-29 12:41:09.056 PKT [13808] LOG:  database system was interrupted; last known up at 2026-12-29 02:23:58 PKT
+2026-12-29 12:41:11.509 PKT [13808] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-29 12:41:11.513 PKT [13808] LOG:  redo starts at 0/3015A00
+2026-12-29 12:41:11.516 PKT [13808] LOG:  invalid record length at 0/3016D60: expected at least 24, got 0
+2026-12-29 12:41:11.516 PKT [13808] LOG:  redo done at 0/3016D28 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-29 12:41:11.525 PKT [4360] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-29 12:41:11.539 PKT [4360] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.004 s, total=0.016 s; sync files=4, longest=0.002 s, average=0.001 s; distance=4 kB, estimate=4 kB; lsn=0/3016D60, redo lsn=0/3016D60
+2026-12-29 12:41:11.562 PKT [1784] LOG:  database system is ready to accept connections
+2026-12-29 12:46:11.540 PKT [4360] LOG:  checkpoint starting: time
+2026-12-29 12:46:12.559 PKT [4360] LOG:  checkpoint complete: wrote 8 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.874 s, sync=0.098 s, total=1.020 s; sync files=9, longest=0.030 s, average=0.011 s; distance=21 kB, estimate=21 kB; lsn=0/301C520, redo lsn=0/301C4C8
+2026-12-29 12:46:27.645 PKT [488] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 12:46:37.252 PKT [12920] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-29 12:51:11.571 PKT [4360] LOG:  checkpoint starting: time
+2026-12-29 12:51:12.702 PKT [4360] LOG:  checkpoint complete: wrote 10 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.102 s, sync=0.015 s, total=1.132 s; sync files=9, longest=0.006 s, average=0.002 s; distance=38 kB, estimate=38 kB; lsn=0/3025D40, redo lsn=0/3025CE8
