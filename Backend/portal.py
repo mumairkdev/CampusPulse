@@ -13,12 +13,22 @@ def faculty(user: SignedIn, db: DB):
     if user.role != "management":
         raise HTTPException(403, "Only management can assign faculty.")
     return db.execute(text("""
-        SELECT u.id, u.full_name, u.email, lab.room
+        SELECT u.id, u.full_name, u.email, lab.room, lab.department,
+               COALESCE(workload.active_count, 0) AS active_count
         FROM users u LEFT JOIN department_rooms lab
-            ON lab.default_faculty_id = u.id AND lab.department = 'Computer Science'
+            ON lab.default_faculty_id = u.id AND lab.department IN (
+                SELECT department FROM department_managers WHERE id = :uid
+            )
+        LEFT JOIN (
+            SELECT assigned_faculty_id, count(*) AS active_count
+            FROM complaints
+            WHERE (assigned_manager_id, department) IN (SELECT id, department FROM department_managers)
+              AND status IN ('In Progress', 'Reopened')
+            GROUP BY assigned_faculty_id
+        ) workload ON workload.assigned_faculty_id = u.id
         WHERE u.role = 'faculty' AND u.is_active
         ORDER BY lab.display_order, u.full_name, u.id
-    """)).mappings().all()
+    """), {"uid": user.id}).mappings().all()
 
 
 @router.get("/notifications")
@@ -59,7 +69,7 @@ def analytics(user: SignedIn, db: DB):
     # Use one snapshot for every chart, including empty labs and calendar months.
     return db.scalar(text(f"""
         WITH tickets AS (
-            SELECT c.id, lab.room, c.category_id, c.status, c.created_at, c.updated_at,
+            SELECT c.id, c.department, lab.room, c.category_id, c.status, c.created_at, c.updated_at,
                    feedback.rating
             FROM complaints c
             LEFT JOIN department_rooms lab ON lab.room = c.room AND lab.department = c.department
@@ -67,8 +77,9 @@ def analytics(user: SignedIn, db: DB):
             WHERE {access(user)}
         ), labs AS (
             SELECT r.room AS label, count(t.id) AS value, r.display_order
-            FROM department_rooms r LEFT JOIN tickets t ON t.room = r.room
-            WHERE r.department = 'Computer Science' GROUP BY r.room, r.display_order
+            FROM department_rooms r LEFT JOIN tickets t ON t.room = r.room AND t.department = r.department
+            WHERE r.department IN (SELECT department FROM department_managers WHERE id = :uid)
+            GROUP BY r.department, r.room, r.display_order
             UNION ALL
             SELECT 'Not specified', count(*), 999 FROM tickets WHERE room IS NULL
             HAVING count(*) > 0

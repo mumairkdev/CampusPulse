@@ -127,7 +127,7 @@ function Messages({ user }) {
         </div>
         {contacts.error && <p className="p-5 text-red-700" role="alert">{contacts.error} <button onClick={contacts.refresh}>Retry</button></p>}
         {!contacts.data && !contacts.error && <p className="p-5">Loading contacts…</p>}
-        {contacts.data?.length === 0 && <p className="p-5 text-slate-500">{manager ? "Faculty contacts appear when they message you or report a Computer Science issue." : "No CS manager available."}</p>}
+        {contacts.data?.length === 0 && <p className="p-5 text-slate-500">{manager ? "Faculty contacts appear when they message you or report an issue in your department." : "No department manager available."}</p>}
         {contact && <Conversation key={contact.id} user={user} contact={contact} onSend={contacts.refresh} />}
       </section>
     </>

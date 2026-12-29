@@ -82,7 +82,7 @@ export default function TicketDialog({ id, user, close }) {
           <dl className="grid grid-cols-2 gap-3">
             {Object.entries({
               Department: ticket.department,
-              Room: ticket.room || "Not specified",
+              Location: ticket.room || "Not specified",
               Category: ticket.category,
               Priority: ticket.priority || "Not set",
               "Also affected": ticket.support_count + (ticket.support_count === 1 ? " student" : " students"),

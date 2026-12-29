@@ -1,0 +1,20 @@
+Student	        student@nsu.edu.pk
+Student 2	student2@nsu.edu.pk
+Faculty	        faculty@nsu.edu.pk
+CS Manager     cs.manager@nsu.edu.pk
+
+DATABASE_URL=postgresql+psycopg://campuspulse:b4f60f60ed5b2e084c2a8c085602e9c2a30f2481e4d66bc7@127.0.0.1:55432/campuspulse
+DEMO_PASSWORD=ABsN1dro1odCtWoCkNRTTZfv
+
+
+
+squ query to reset
+BEGIN;
+
+TRUNCATE TABLE notifications, complaint_feedback,
+status_history, messages, complaints
+RESTART IDENTITY;
+
+ALTER SEQUENCE complaint_number_seq RESTART WITH 1;
+
+COMMIT;

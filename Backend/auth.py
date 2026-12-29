@@ -48,7 +48,7 @@ def current_user(db: DB, token: Token = None) -> User:
             SELECT u.id, u.full_name, u.email, u.role
             FROM sessions s JOIN users u ON u.id = s.user_id
             WHERE s.token_hash = :hash AND s.expires_at > now() AND u.is_active
-              AND (u.role <> 'management' OR u.id IN (SELECT id FROM cs_managers))
+              AND (u.role <> 'management' OR u.id IN (SELECT id FROM department_managers))
         """), {"hash": digest(token)}).mappings().first()
         if row:
             return User(**row)
@@ -63,7 +63,7 @@ def login(body: Login, response: Response, db: DB, token: Token = None) -> User:
     row = db.execute(text("""
         SELECT id, full_name, email, role, password_hash
         FROM users WHERE lower(email) = :email AND is_active
-          AND (role <> 'management' OR id IN (SELECT id FROM cs_managers))
+          AND (role <> 'management' OR id IN (SELECT id FROM department_managers))
     """), {"email": body.email.strip().lower()}).mappings().first()
     try:
         valid = hasher.verify(row["password_hash"] if row else dummy_hash, body.password)

@@ -32,12 +32,12 @@ function PriorityForm({ ticket, onSave }) {
 }
 
 function Assignment({ ticket, change }) {
-  const { data, error, refresh } = useApi("/faculty");
+  const { data, error, refresh } = useApi("/faculty", 30000);
   const [choice, setChoice] = useState("");
   if (error) return <p role="alert">{error} <button type="button" onClick={refresh}>Retry</button></p>;
   if (!data) return <p>Loading faculty…</p>;
   const options = data.filter((item) => item.id !== ticket.reporter_id);
-  const suggested = options.find((item) => item.room && item.room === ticket.room);
+  const suggested = options.find((item) => item.department === ticket.department && item.room && item.room === ticket.room);
   const current = options.find((item) => item.id === ticket.assigned_faculty_id);
   const selected = Number(choice || current?.id || suggested?.id || 0);
   const reassign = current && ticket.status === "In Progress";
@@ -52,12 +52,12 @@ function Assignment({ ticket, change }) {
           <option value="" disabled>Choose a faculty member</option>
           {options.map((person) => (
             <option key={person.id} value={person.id}>
-              {person.full_name} · {person.email}{person.id === suggested?.id ? " (suggested)" : ""}
+              {person.full_name} · {person.active_count} active{person.id === suggested?.id ? " (suggested)" : ""} · {person.email}
             </option>
           ))}
         </select>
       </label>
-      <p className="text-xs text-slate-500">{options.length ? "Only the selected faculty member will be able to submit a fix." : "No other active faculty member is available."}</p>
+      <p className="text-xs text-slate-600">{options.length ? "Active counts include assigned complaints marked In Progress or Reopened. Only the assignee can submit a fix." : "No other active faculty member is available."}</p>
       <label className="block font-semibold">Deadline (optional)
         <input type="date" name="due_date" min={campusDate()} className="portal-field" />
       </label>
@@ -207,11 +207,11 @@ export default function TicketActions({ ticket, user, update, refresh, onEdit })
           <label className="block font-semibold">
             Work completed (optional)
             <textarea name="note" rows={3} maxLength={1000} className="portal-field"
-              placeholder="e.g. Replaced the HDMI cable and checked that the projector displays correctly."
+              placeholder="e.g. Replaced the faulty keyboard and tested all keys."
               aria-describedby="work-note-help" />
           </label>
           <p id="work-note-help" className="text-xs text-slate-500">
-            The reporter and CS manager can see your comment. Up to 1,000 characters.
+            The reporter and department manager can see your comment. Up to 1,000 characters.
           </p>
           <ImagePicker label="Attach resolution photo" />
           <button className="portal-action"><CircleCheck size={18} /> Issue resolved</button>
@@ -220,7 +220,7 @@ export default function TicketActions({ ticket, user, update, refresh, onEdit })
       {ticket.status === "Awaiting Confirmation" && (reporter ? (
         <div className="space-y-3 rounded-xl border border-cyan-200 bg-cyan-50 p-4">
           <h3 className="font-semibold">Has the issue been fixed?</h3>
-          <p>Confirming sends the fix to the CS manager for final approval.</p>
+          <p>Confirming sends the fix to the department manager for final approval.</p>
           <button className="portal-action" onClick={() => change("Pending Approval")}>Yes, issue is fixed</button>
           <details>
             <summary className="cursor-pointer font-semibold text-red-700">No, reopen complaint</summary>

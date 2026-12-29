@@ -8,6 +8,7 @@ from sqlalchemy import text
 
 from attachments import ImageData
 from auth import DB, SignedIn, User
+from room_categories import ROOM_CATEGORIES
 
 router = APIRouter(tags=["Complaints"])
 Status = Literal[
@@ -15,6 +16,7 @@ Status = Literal[
     "Pending Approval", "Reopened", "Resolved", "Withdrawn", "Rejected",
 ]
 Priority = Literal["Low", "Medium", "High", "Urgent"]
+Department = Literal["Computer Science", "IET"]
 Identifier = Annotated[int, Field(gt=0, le=2**63 - 1)]
 
 
@@ -25,7 +27,7 @@ class Option(BaseModel):
 
 class Submission(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
-    department: Literal["Computer Science"]
+    department: Department
     room: str = Field(min_length=1, max_length=100)
     category_id: Identifier
     title: str = Field(min_length=1, max_length=150)
@@ -155,21 +157,49 @@ def access(user: User) -> str:
         visibility = "c.assigned_manager_id = :uid"
     elif user.role == "faculty":
         visibility = "(c.reporter_id = :uid OR c.assigned_faculty_id = :uid)"
-    return f"""{visibility} AND c.department = 'Computer Science'
-               AND c.assigned_manager_id IN (SELECT id FROM cs_managers)"""
+    return f"""{visibility} AND (c.assigned_manager_id, c.department)
+               IN (SELECT id, department FROM department_managers)"""
+
+
+@router.get("/departments")
+def departments(db: DB) -> dict[str, list[str]]:
+    return dict(db.execute(text("""
+        SELECT department, array_agg(room ORDER BY display_order)
+        FROM department_rooms GROUP BY department ORDER BY department
+    """)).all())
 
 
 @router.get("/rooms")
-def rooms(db: DB) -> list[str]:
+def rooms(db: DB, department: Department = "Computer Science") -> list[str]:
     return db.scalars(text("""
         SELECT room FROM department_rooms
-        WHERE department = 'Computer Science' ORDER BY display_order
-    """)).all()
+        WHERE department = :department ORDER BY display_order
+    """), {"department": department}).all()
 
 
 @router.get("/categories")
 def categories(db: DB) -> list[Option]:
     return db.execute(text("SELECT id, name FROM categories ORDER BY id")).mappings().all()
+
+
+class RoomCategory(Option):
+    example: str
+
+
+@router.get("/room-categories")
+def room_categories(db: DB) -> dict[str, dict[str, list[RoomCategory]]]:
+    ids = {row.name: row.id for row in categories(db)}
+    return {
+        department: {
+            room: [
+                RoomCategory(id=ids[name], name=name, example=example)
+                for name, example in ROOM_CATEGORIES.get((department, room), {}).items()
+                if name in ids
+            ]
+            for room in locations
+        }
+        for department, locations in departments(db).items()
+    }
 
 
 def record_event(db, ticket_id, actor, previous, status, note=None, *, kind="status", event_date=None):
@@ -226,10 +256,20 @@ def validate_submission(db, body: Submission):
         SELECT 1 FROM department_rooms WHERE department = :department AND room = :room
         FOR KEY SHARE
     """), {"department": body.department, "room": body.room}):
-        raise HTTPException(422, "Select a Computer Science lab from the room list.")
-    if not db.scalar(text("SELECT id FROM categories WHERE id = :id FOR KEY SHARE"),
-                     {"id": body.category_id}):
-        raise HTTPException(422, "Select a valid category.")
+        raise HTTPException(422, "Select a room or area in the chosen department.")
+    name = db.scalar(text("SELECT name FROM categories WHERE id = :id FOR SHARE"),
+                     {"id": body.category_id})
+    if name not in ROOM_CATEGORIES.get((body.department, body.room), {}):
+        raise HTTPException(422, "Choose an issue category available for this room or area.")
+
+
+def department_manager(db, department):
+    manager = db.scalar(text("""
+        SELECT id FROM department_managers WHERE department = :department ORDER BY id LIMIT 1
+    """), {"department": department})
+    if manager is None:
+        raise HTTPException(503, f"No {department} manager is currently available.")
+    return manager
 
 
 @router.post("/complaints", status_code=201)
@@ -237,9 +277,7 @@ def submit(body: Submission, user: SignedIn, db: DB) -> Detail:
     if user.role == "management":
         raise HTTPException(403, "Only students and faculty can submit complaints.")
     validate_submission(db, body)
-    manager = db.scalar(text("SELECT id FROM cs_managers ORDER BY id LIMIT 1"))
-    if manager is None:
-        raise HTTPException(503, "No Computer Science manager is currently available.")
+    manager = department_manager(db, body.department)
     ticket_id = db.scalar(text("""
         INSERT INTO complaints(reporter_id, assigned_manager_id, category_id,
                                title, description, department, room, image_data, extra_images, share_title)
@@ -317,7 +355,7 @@ def get_complaint(id: Identifier, user: SignedIn, db: DB) -> Detail:
 @router.patch("/complaints/{id}/priority")
 def change_priority(id: Identifier, body: PriorityChange, user: SignedIn, db: DB) -> Detail:
     if user.role != "management":
-        raise HTTPException(403, "Only the assigned CS manager can change priority.")
+        raise HTTPException(403, "Only the assigned manager can change priority.")
     params = {"id": id, "uid": user.id, "priority": body.priority}
     status = db.scalar(text(f"""
         SELECT c.status FROM complaints c WHERE c.id = :id AND {access(user)} FOR UPDATE OF c
@@ -335,7 +373,8 @@ def change_priority(id: Identifier, body: PriorityChange, user: SignedIn, db: DB
 def lock_ticket(db, user, ticket_id, expected_event_id):
     params = {"id": ticket_id, "uid": user.id}
     ticket = db.execute(text(f"""
-        SELECT c.status, c.assigned_faculty_id, c.reporter_id, c.due_date
+        SELECT c.status, c.assigned_faculty_id, c.reporter_id, c.due_date,
+               c.department, c.assigned_manager_id
         FROM complaints c WHERE c.id = :id AND {access(user)} FOR UPDATE OF c
     """), params).mappings().first()
     if not ticket:
@@ -358,14 +397,19 @@ def edit_complaint(id: Identifier, body: StudentEdit, user: SignedIn, db: DB) ->
     ticket, _ = lock_ticket(db, user, id, body.expected_event_id)
     require_new_student_report(ticket, user)
     validate_submission(db, body)
+    manager = ticket["assigned_manager_id"]
+    if ticket["department"] != body.department:
+        manager = department_manager(db, body.department)
     db.execute(text("""
         UPDATE complaints SET title = :title, description = :description,
+               department = :department, assigned_manager_id = :manager,
                category_id = :category_id, room = :room, updated_at = now(),
                image_data = CASE WHEN :replace_photo THEN :image_data ELSE image_data END,
                extra_images = CASE WHEN :replace_photo THEN CAST(:extra_images AS text[]) ELSE extra_images END,
                share_title = CASE WHEN :set_share THEN :share_title ELSE share_title END
         WHERE id = :id
-    """), {**body.model_dump(), "id": id, "replace_photo": "image_data" in body.model_fields_set,
+    """), {**body.model_dump(), "id": id, "manager": manager,
+           "replace_photo": "image_data" in body.model_fields_set,
            "set_share": "share_title" in body.model_fields_set})
     record_event(db, id, user.id, "New", "New")
     return detail(db, user, id)
@@ -482,7 +526,7 @@ def change_status(id: Identifier, body: StatusChange, user: SignedIn, db: DB) ->
         db.execute(text("UPDATE complaints SET status = 'Withdrawn' WHERE id = :id"), params)
     elif target == "Rejected":
         if user.role != "management":
-            raise HTTPException(403, "Only the assigned CS manager can reject a complaint.")
+            raise HTTPException(403, "Only the assigned manager can reject a complaint.")
         if previous not in ("New", "Under Review"):
             raise HTTPException(409, "Only new complaints and complaints under review can be rejected.")
         if not body.note:
@@ -548,7 +592,7 @@ def change_status(id: Identifier, body: StatusChange, user: SignedIn, db: DB) ->
             """), params)
     elif target == "Resolved":
         if user.role != "management":
-            raise HTTPException(403, "Only the assigned CS manager can approve and close a complaint.")
+            raise HTTPException(403, "Only the assigned manager can approve and close a complaint.")
         if previous != "Pending Approval":
             raise HTTPException(409, "The reporter must confirm the fix before approval.")
         db.execute(text("UPDATE complaints SET status = 'Resolved' WHERE id = :id"), params)

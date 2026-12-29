@@ -17,7 +17,7 @@ Set-Location Backend
 Stop Uvicorn with Ctrl+C in its terminal. To stop this database from `Backend`, run
 `& 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' -D .local/pgdata -m fast -w stop`.
 
-For another computer or a restored database, follow [backend setup](../README.md#2-backend-setup-fastapi--postgresql). The project data directory, virtual environment and `.env` are local only. Alembic reads `database/schema.sql` on an empty database. On a restored database it keeps the existing six tables. It adds sessions, the CS lab list, indexes, and support for ticket numbers longer than three digits. The baseline migration requires a backup for rollback.
+For another computer or a restored database, follow [backend setup](../README.md#2-backend-setup-fastapi--postgresql). The project data directory, virtual environment and `.env` are local only. Alembic reads `database/schema.sql` on an empty database. On a restored database it keeps the existing six tables. It adds sessions, department locations, indexes, and support for ticket numbers longer than three digits. The baseline migration requires a backup for rollback.
 
 ## Accounts and assignment
 
@@ -25,9 +25,9 @@ The demo password for this installation is the value of `DEMO_PASSWORD` in `Back
 
 Students sign in as `student@nsu.edu.pk` or `student2@nsu.edu.pk`. Faculty sign in as `faculty@nsu.edu.pk`. These roles can create tickets and see their own reports.
 
-The active department is Computer Science. Sign in as `cs.manager@nsu.edu.pk` to review reports for all four labs. Only managers with an active CS Management scope can sign in, use existing sessions or receive messages. The seed command provisions two students, the CS manager and four faculty accounts. See the lab suggestions in the README.
+Computer Science and IET route to `cs.manager@nsu.edu.pk` and `iet.manager@nsu.edu.pk` respectively. Management sessions require an active CS Management or IET Management scope. Managers see only reports assigned to them in their active departments.
 
-Existing CS tickets without a recognized lab keep their original data. The API returns `null` for their room and the portal displays "Not specified". New tickets require a lab.
+Existing CS tickets without a recognized lab keep their original data. The API returns `null` for their room and the portal displays "Not specified". New tickets require a room or area in the selected department.
 
 ## Sign in and out
 
@@ -55,17 +55,19 @@ The Next.js client calls relative paths such as `/api/login` through the rewrite
 
 ## Submit and track a complaint
 
-**GET /health** checks the database connection and returns `{"status":"ok"}`. **GET /rooms** returns `["Multimedia Lab","General Lab","Cyber Lab","FYP Lab"]`. **GET /categories** returns category objects such as `{"id":1,"name":"Projector"}`. These three endpoints are public.
+**GET /health** checks the database connection and returns `{"status":"ok"}`. **GET /departments** returns locations grouped by department. **GET /rooms?department=IET** returns all seven IET locations. **GET /rooms** defaults to Computer Science and returns `["Multimedia Lab","General Lab","Cyber Lab","FYP Lab"]`. **GET /categories** returns category objects such as `{"id":1,"name":"Classroom Equipment"}`. Choose **Other** when no listed category fits. These endpoints are public.
 
-**POST /complaints** requires the five fields below. Use `Computer Science` for the department, select a room from `/rooms` and a numeric category ID from `/categories`. Titles must contain 1-150 characters and descriptions at least 10 after trimming. You may include `image_data` (a PNG or JPEG data URL with a decoded size up to 3 MB). Submissions containing `priority` are rejected. New complaints have no priority until management starts review.
+**GET /room-categories** returns a public directory keyed by department and then by location. Each location lists its allowed categories with `id`, `name` and `example`. Creating or editing a complaint with a category outside that list returns HTTP 422.
+
+**POST /complaints** requires the five fields below. Use `Computer Science` or `IET` for the department, select a matching location and a numeric category ID from `/room-categories`. Titles must contain 1-150 characters and descriptions at least 10 after trimming. You may include `image_data` (a PNG or JPEG data URL with a decoded size up to 3 MB). Submissions containing `priority` are rejected. New complaints have no priority until management starts review.
 
 ```json
 {
   "department": "Computer Science",
   "room": "Multimedia Lab",
-  "category_id": 1,
-  "title": "No signal",
-  "description": "The projector is on but the screen is blank."
+  "category_id": 3,
+  "title": "Overflowing bin",
+  "description": "The bin near the lab entrance is overflowing."
 }
 ```
 
@@ -75,10 +77,10 @@ HTTP 201 returns the saved complaint with its first history entry. Use the numer
 {
   "id": 1,
   "public_number": "CP-001",
-  "category_id": 1,
-  "category": "Projector",
-  "title": "No signal",
-  "description": "The projector is on but the screen is blank.",
+  "category_id": 3,
+  "category": "Cleaning",
+  "title": "Overflowing bin",
+  "description": "The bin near the lab entrance is overflowing.",
   "reporter_id": 5,
   "reporter_name": "Student User",
   "reporter_role": "student",
@@ -125,27 +127,27 @@ On submission or edit, send the first photo as `image_data` and up to two more i
 
 Use `share_title` to control whether other students see the title. The API defaults to false on creation and preserves the setting if omitted on edit. The portal preselects sharing for new reports. Existing reports default to hidden titles.
 
-**GET /lab-issues** lists other reporters’ open CS lab issues for students. Optional filters are `room`, `limit` (1–50) and `offset`. Each summary includes ID, complaint number, optional title, lab, category, status, support count and the current student's `supported` flag. Students can send **PATCH /lab-issues/{id}/support** with `{"supported":true}` or `{"supported":false}`. Repeated requests have the same effect. Support gives no additional access to complaint details.
+**GET /lab-issues** lists other reporters’ open issues across both departments for students. Optional filters are `room`, `limit` (1–50) and `offset`. Each summary includes ID, complaint number, optional title, department, location, category, status, support count and the current student's `supported` flag. Students can send **PATCH /lab-issues/{id}/support** with `{"supported":true}` or `{"supported":false}`. Repeated requests have the same effect. Support gives no additional access to complaint details.
 
 Send **PATCH /complaints/{id}/status** with a numeric complaint ID to change status. For both edits and status changes, the web client includes the latest history entry's ID as `expected_event_id` so that changes from a stale screen receive HTTP 409.
 
 | Actor | Starting state | Example JSON |
 | --- | --- | --- |
 | Student reporter | New | `{"status":"Withdrawn"}` |
-| Assigned CS manager | New or Under Review | `{"status":"Rejected","note":"Duplicate of the projector issue already reported for this lab."}` |
-| CS manager | New | `{"status":"Under Review","priority":"High"}` |
-| CS manager | Under Review or Reopened | `{"status":"In Progress","assigned_faculty_id":7}` |
-| CS manager | In Progress | `{"status":"In Progress","assigned_faculty_id":8}` to change the assignee |
+| Assigned department manager | New or Under Review | `{"status":"Rejected","note":"Duplicate of the projector issue already reported for this lab."}` |
+| department manager | New | `{"status":"Under Review","priority":"High"}` |
+| department manager | Under Review or Reopened | `{"status":"In Progress","assigned_faculty_id":7}` |
+| department manager | In Progress | `{"status":"In Progress","assigned_faculty_id":8}` to change the assignee |
 | Assigned faculty | In Progress | `{"status":"Awaiting Confirmation","note":"Replaced the HDMI cable and checked the projector.","resolution_image_data":null}` |
 | Original reporter | Awaiting Confirmation | `{"status":"Pending Approval"}` to confirm the fix and notify management |
 | Original reporter | Awaiting Confirmation | `{"status":"Reopened","note":"The display still flickers."}` to return it to management |
-| Assigned CS manager | Pending Approval | `{"status":"Resolved"}` to approve and close the complaint |
+| Assigned department manager | Pending Approval | `{"status":"Resolved"}` to approve and close the complaint |
 
 Withdrawn and Rejected are final statuses. A rejection requires a nonblank `note` of up to 1,000 characters. The reporter sees it in the rejection history entry and the notification's `rejection_reason` field.
 
-The assigned CS manager must select `Low`, `Medium`, `High` or `Urgent` when starting review. During Under Review, In Progress or Reopened, the manager can send **PATCH /complaints/{id}/priority** with `{"priority":"Urgent"}` to change priority without changing status or assignment.
+The assigned department manager must select `Low`, `Medium`, `High` or `Urgent` when starting review. During Under Review, In Progress or Reopened, the manager can send **PATCH /complaints/{id}/priority** with `{"priority":"Urgent"}` to change priority without changing status or assignment.
 
-Use **GET /faculty** as management to obtain actual IDs and room suggestions. A faculty reporter cannot be assigned to their own ticket. Reassignment removes the previous assignee's access. Legacy in-progress tickets need assignment, while existing resolved tickets stay closed.
+Use **GET /faculty** as management to obtain actual IDs and room suggestions. Each member's `active_count` includes assigned complaints marked In Progress or Reopened across both departments. A faculty reporter cannot be assigned to their own ticket. Reassignment removes the previous assignee's access. Legacy in-progress tickets need assignment, while existing resolved tickets stay closed.
 
 Faculty see only their own reports and their assigned tickets. Student names and reporter IDs are hidden from faculty. JPEG and PNG data URLs up to 3 MB decoded are accepted for the optional fix photo. The original photo stays intact. Reopening saves the previous repair photo with the attempt in status history. If `has_photo` is true, request **GET /complaints/{id}/history/{event_id}/photo** to retrieve it.
 
@@ -169,11 +171,11 @@ After management approval the reporter can send **POST /complaints/{id}/feedback
 
 **GET /notifications** returns the signed-in user's unread count and up to 30 recent events, newest first. The reporter, manager and assigned faculty are notified of changes made by the other participants. Send **PATCH /notifications/read** with `{"through":42}`, using the newest displayed event ID, to mark notifications through that event as read. Pre-upgrade history is treated as read.
 
-**GET /analytics** is for management. Counts are scoped to the manager's CS tickets. The monthly series covers the current month and five preceding months in Karachi time. Lab and category charts include all visible tickets. The resolution rate divides `resolved` by `eligible`, which excludes Withdrawn and Rejected tickets. Average hours run from submission to closure, including reopened work and confirmation time. Earlier resolved tickets use their original completion time. The feedback average excludes unrated complaints.
+**GET /analytics** is for management. Counts cover tickets assigned to the manager in their active departments. The monthly series covers the current month and five preceding months in Karachi time. Location and category charts include all visible tickets. The resolution rate divides `resolved` by `eligible`, which excludes Withdrawn and Rejected tickets. Average hours run from submission to closure, including reopened work and confirmation time. Earlier resolved tickets use their original completion time. The feedback average excludes unrated complaints.
 
 ## Faculty messages
 
-Faculty can contact the active CS manager. Managers can contact faculty who messaged them, submitted a report in their area or were assigned one of their tickets. Only the participants can retrieve their conversation.
+Faculty can contact either active department manager. Managers can contact faculty who messaged them, submitted a report in their area or were assigned one of their tickets. Only the participants can retrieve their conversation.
 
 | Request | Result |
 | --- | --- |
@@ -193,4 +195,4 @@ Read `detail` from the response. It contains a message or a list of validation e
 | 404 | The ticket does not exist or is outside the user's access. |
 | 409 | The requested change repeats, skips or reverses a status. |
 | 422 | Invalid input, unknown category, unsupported department or invalid room. |
-| 503 | PostgreSQL or the CS manager is unavailable. |
+| 503 | PostgreSQL or the department manager is unavailable. |

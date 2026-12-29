@@ -10,14 +10,14 @@ from complaints import Identifier
 router = APIRouter(tags=["Student support"])
 
 VISIBLE = """
-    c.department = 'Computer Science' AND c.assigned_manager_id IN (SELECT id FROM cs_managers)
+    (c.assigned_manager_id, c.department) IN (SELECT id, department FROM department_managers)
     AND c.reporter_id <> :uid AND c.status NOT IN ('Resolved', 'Withdrawn', 'Rejected')
 """
 
 
 def require_student(user):
     if user.role != "student":
-        raise HTTPException(403, "Only students can support lab issues.")
+        raise HTTPException(403, "Only students can support issues.")
 
 
 @router.get("/lab-issues")
@@ -26,7 +26,7 @@ def lab_issues(user: SignedIn, db: DB, room: str = "", offset: int = Query(0, ge
     require_student(user)
     return db.execute(text(f"""
         SELECT c.id, c.public_number, CASE WHEN c.share_title THEN c.title END AS title,
-               lab.room, k.name AS category, c.status,
+               c.department, lab.room, k.name AS category, c.status,
                (SELECT count(*) FROM complaint_support WHERE complaint_id = c.id) AS support_count,
                EXISTS(SELECT FROM complaint_support WHERE complaint_id = c.id AND student_id = :uid)
                    AS supported

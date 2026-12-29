@@ -321,9 +321,22 @@ ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_
 -- Data for Name: categories; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.categories (id, name) VALUES (1, 'Projector');
+INSERT INTO public.categories (id, name) VALUES (1, 'Classroom Equipment');
 INSERT INTO public.categories (id, name) VALUES (2, 'Plumbing');
 INSERT INTO public.categories (id, name) VALUES (3, 'Cleaning');
+INSERT INTO public.categories (id, name) VALUES (4, 'Electrical');
+INSERT INTO public.categories (id, name) VALUES (5, 'Furniture');
+INSERT INTO public.categories (id, name) VALUES (6, 'Air Conditioning');
+INSERT INTO public.categories (id, name) VALUES (7, 'IT & Computer Labs');
+INSERT INTO public.categories (id, name) VALUES (8, 'Infrastructure');
+INSERT INTO public.categories (id, name) VALUES (9, 'Safety & Security');
+INSERT INTO public.categories (id, name) VALUES (10, 'Other');
+INSERT INTO public.categories (id, name) VALUES (11, 'Prayer Facilities');
+INSERT INTO public.categories (id, name) VALUES (12, 'Washroom Supplies');
+INSERT INTO public.categories (id, name) VALUES (13, 'Locks & Privacy');
+INSERT INTO public.categories (id, name) VALUES (14, 'Ventilation');
+INSERT INTO public.categories (id, name) VALUES (15, 'Audio & Visual Equipment');
+INSERT INTO public.categories (id, name) VALUES (16, 'Networking Equipment');
 
 
 --
@@ -374,7 +387,7 @@ INSERT INTO public.users (id, full_name, email, password_hash, role, is_active, 
 -- Name: categories_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.categories_id_seq', 3, true);
+SELECT pg_catalog.setval('public.categories_id_seq', 16, true);
 
 
 --

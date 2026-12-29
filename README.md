@@ -3,7 +3,7 @@
 
 CampusPulse is a campus issue reporting and tracking system built for our FYP-I milestone (**23 December 2026 – 10 January 2027**). 
 
-The core workflow starts with a student manually reporting a broken projector and finishes with a coordinator updating that same ticket while the student watches the progress timeline on a separate screen.
+The core workflow starts with a student manually reporting an overflowing bin and finishes with a coordinator updating that same ticket while the student watches the progress timeline on a separate screen.
 
 ---
 
@@ -18,7 +18,7 @@ We are targeting **18%** by 30 December 2026 and **50%** by 10 January 2027.
 | **28 Dec** | Frontend loads real rooms & categories; API validates fields and rejects invalid rooms. | 4 |
 | **30 Dec** | Test submission creates a ticket with an ID; ticket persists after server restart. | 6 |
 | **2 Jan** | Student & manager sign in/out; students can only retrieve their own tickets. | 7 |
-| **4 Jan** | All four Computer Science labs route to the CS manager. Other departments are excluded. | 9 |
+| **4 Jan** | All four Computer Science labs route to the CS manager. IET reports route to the IET manager. | 9 |
 | **6 Jan** | Manager reviews & starts work; reporter sees updates in order; invalid steps blocked. | 8 |
 | **7 Jan** | Dashboards show accurate counts & filtered lists; reporting works on a 360px narrow screen. | 3 |
 | **10 Jan** | Core tests repeated on a second laptop, evidence saved, and live demo rehearsed. | 5 |
@@ -107,7 +107,7 @@ Reports accept up to three JPEG or PNG photos, each up to 3 MB. A faculty fix ac
 ### Demonstrate support, extensions and returned fixes
 
 1. Submit a report as `student@nsu.edu.pk`. Use a title without personal information or uncheck the title sharing box. Other students can see the complaint number, lab, category, status and support count while the issue is open.
-2. Sign in as `student2@nsu.edu.pk`, choose **Open lab issues**, then **I have this issue too**. Support can be undone. Only the original reporter can see their full student report and confirm a fix from the student portal.
+2. Sign in as `student2@nsu.edu.pk`, choose **Open issues**, then **I have this issue too**. Support can be undone. Only the original reporter can see their full student report and confirm a fix from the student portal.
 3. As management, assign a faculty member with an optional deadline. As that faculty member, open the assignment and choose **Request deadline extension**. Enter a later date and a reason. Management can choose **Review extension** to approve or decline.
 4. Once the reporter confirms a fix, management can choose **Return to faculty** with a comment. The same faculty member receives the work again. The earlier photo and comment stay in history. A new fix needs fresh confirmation before final approval.
 
@@ -121,10 +121,14 @@ Reports accept up to three JPEG or PNG photos, each up to 3 MB. A faculty fix ac
 
 ## 🗄️ Sample Data & Routing Rules
 
-The portal currently handles **Computer Science** complaints only. Students and faculty select Multimedia Lab, General Lab, Cyber Lab or FYP Lab. All four rooms route to the CS manager. The category describes the fault.
+Students and faculty select a department and then a room or area. Both departments share a faculty pool. Issue categories and examples depend on the location.
 
-- Load room names from `/rooms` and category IDs from `/categories`.
-- The seed command creates two student accounts, four faculty accounts and the CS manager. The prototype uses the shared demo password. Keep it out of Git.
+- **Computer Science** routes Multimedia Lab, General Lab, Cyber Lab and FYP Lab to `cs.manager@nsu.edu.pk`.
+- **IET** routes Networking Lab, Class Room -1, Class Room -2, IET Hall, Nimaz Area, Boys' Washroom and Girls' Washroom to `iet.manager@nsu.edu.pk`. The manager selects faculty manually.
+- Changing department on a new student report transfers it to the corresponding manager.
+
+- Load locations, available categories and examples from `/room-categories`. The rules in `Backend/room_categories.py` apply to new reports and edits.
+- The seed command creates two student accounts, four faculty accounts and both department managers. The prototype uses the shared demo password. Keep it out of Git.
 - Existing installations should run `.\.venv\Scripts\alembic.exe upgrade head` followed by `.\.venv\Scripts\python.exe seed.py` from `Backend` before restarting FastAPI.
 
 | Lab | Suggested faculty login |
@@ -145,7 +149,8 @@ See [request and response examples](docs/api.md).
 | Endpoint | Description |
 | :--- | :--- |
 | `GET /health` | Returns `{"status": "ok"}` when the API is running. |
-| `GET /rooms` | Returns the four Computer Science lab names. |
+| `GET /departments` | Returns locations grouped by department. |
+| `GET /rooms` | Defaults to Computer Science. Use `?department=IET` for IET. |
 | `GET /categories` | Returns list of category IDs and names for dropdowns. |
 | `POST /login` / `POST /logout` | Starts or ends the server-side session (HttpOnly cookie). |
 | `GET /me` | Returns the currently signed-in user and role. |
@@ -155,7 +160,7 @@ See [request and response examples](docs/api.md).
 | `GET /complaints/{id}` | Returns one permitted ticket along with its status history timeline. |
 | `PATCH /complaints/{id}` | A student can edit their own New report. |
 | `PATCH /complaints/{id}/status` | Withdraw, reject with a reason, review, assign, submit a fix, confirm or reopen, and approve closure. |
-| `PATCH /complaints/{id}/priority` | The assigned CS manager can revise priority during review, active work or after reopening. |
+| `PATCH /complaints/{id}/priority` | The assigned manager can revise priority during review, active work or after reopening. |
 | `GET /lab-issues` and `PATCH /lab-issues/{id}/support` | Students can browse limited summaries and add or remove support. |
 | `POST /complaints/{id}/extension` and `PATCH /complaints/{id}/extension` | Assigned faculty request more time and management decides. |
 | `PATCH /complaints/{id}/return` | Management returns a confirmed fix to the assigned faculty member. |
@@ -169,9 +174,9 @@ See [request and response examples](docs/api.md).
 {
   "department": "Computer Science",
   "room": "Multimedia Lab",
-  "category_id": 1,
-  "title": "No signal",
-  "description": "Projector is on but the screen is blank."
+  "category_id": 3,
+  "title": "Overflowing bin",
+  "description": "The bin near the lab entrance is overflowing."
 }
 ```
 > *Note: The server always determines the reporter from the session and the manager from the CS management scope. The browser must never send them.*

@@ -48,12 +48,12 @@ FIELDS = "id, sender_id, body, created_at, image_data IS NOT NULL AS has_image"
 
 def allowed(user):
     if user.role == "faculty":
-        return "u.id IN (SELECT id FROM cs_managers)"
+        return "u.id IN (SELECT id FROM department_managers)"
     if user.role == "management":
         return """u.role = 'faculty' AND (
             EXISTS (SELECT 1 FROM complaints WHERE assigned_manager_id = :uid
                     AND (reporter_id = u.id OR assigned_faculty_id = u.id)
-                    AND department = 'Computer Science')
+                    AND department IN (SELECT department FROM department_managers WHERE id = :uid))
             OR EXISTS (SELECT 1 FROM messages WHERE sender_id = u.id AND recipient_id = :uid)
         )"""
     raise HTTPException(403, "Messaging is available to faculty and management.")

@@ -39,11 +39,11 @@ export default function Analytics() {
   return (
     <section className="portal-card p-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-lg font-bold text-slate-900">CS complaint analytics</h3>
+        <h3 className="text-lg font-bold text-slate-900">Department complaint analytics</h3>
         <span className="text-xs text-slate-500">All time except monthly trend</span>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        <Bars title="Reports by lab" rows={data.labs} color="bg-[#168447]" />
+        <Bars title="Reports by location" rows={data.labs} color="bg-[#168447]" />
         <Bars title="Most reported categories" rows={data.categories} color="bg-[#086B91]" />
         <section>
           <h4 className="text-sm font-semibold text-slate-800">Monthly reports</h4>

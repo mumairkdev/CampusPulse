@@ -12,7 +12,7 @@ function IssueList({ close }) {
   const [offset, setOffset] = useState(0);
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState("");
-  const rooms = useApi("/rooms");
+  const departments = useApi("/departments");
   const params = new URLSearchParams({ room, offset, limit: pageSize + 1 });
   const issues = useApi("/lab-issues?" + params, 15000);
 
@@ -35,20 +35,24 @@ function IssueList({ close }) {
   }
 
   return (
-    <Dialog title="Open lab issues" close={close}>
+    <Dialog title="Open issues" close={close}>
       <div className="space-y-4 text-sm">
         <p className="leading-6 text-slate-600">See an issue you also have? Support it here so management can see how many students are affected. Your own reports are in My Complaints.</p>
-        <select aria-label="Filter by lab" className="portal-field" value={room} disabled={!!busy}
+        <select aria-label="Filter by room or area" className="portal-field" value={room} disabled={!!busy}
           onChange={(event) => { setRoom(event.target.value); setOffset(0); setError(""); }}>
-          <option value="">All CS labs</option>
-          {rooms.data?.map((lab) => <option key={lab}>{lab}</option>)}
+          <option value="">All locations</option>
+          {Object.entries(departments.data || {}).map(([name, rooms]) => (
+            <optgroup key={name} label={name}>
+              {rooms.map((location) => <option key={location}>{location}</option>)}
+            </optgroup>
+          ))}
         </select>
         {(error || issues.error) && <p role="alert" className="text-red-700">{error || issues.error} <button onClick={issues.refresh}>Refresh</button></p>}
         {!issues.data && !issues.error && <p>Loading issues…</p>}
         {issues.data?.length === 0 && <p className="rounded-xl bg-slate-50 p-5 text-center text-slate-600">No open issues to support here.</p>}
         {issues.data?.slice(0, pageSize).map((issue) => (
           <article key={issue.id} className="space-y-2 rounded-xl border border-slate-200 p-4">
-            <p className="text-xs text-slate-500">{issue.public_number} · {issue.room} · {issue.status}</p>
+            <p className="text-xs text-slate-500">{issue.public_number} · {issue.department} · {issue.room} · {issue.status}</p>
             <h3 className="break-words font-semibold">{issue.title || issue.category}</h3>
             {issue.title && <p className="text-xs text-slate-600">{issue.category}</p>}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -78,7 +82,7 @@ export default function LabIssues() {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-800 hover:bg-green-100">
-        <Users size={17} /> Open lab issues
+        <Users size={17} /> Open issues
       </button>
       {open && <IssueList close={() => setOpen(false)} />}
     </>

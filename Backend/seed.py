@@ -7,6 +7,7 @@ from argon2 import PasswordHasher
 from sqlalchemy import text
 
 from database import engine
+from room_categories import ROOM_CATEGORIES
 
 hasher = PasswordHasher()
 
@@ -34,20 +35,21 @@ def seed(password: str):
                 VALUES (:name, :email, :role, :hash) RETURNING id
             """), {**values, "hash": hasher.hash(password)})
 
-        for category in ("Projector", "Plumbing", "Cleaning"):
+        for category in sorted({name for choices in ROOM_CATEGORIES.values() for name in choices}):
             conn.execute(text("""
                 INSERT INTO categories(name) VALUES (:name) ON CONFLICT (name) DO NOTHING
             """), {"name": category})
 
-        manager = account("CS Manager", "cs.manager", "management")
-        conn.execute(text("""
-            INSERT INTO management_scopes(manager_user_id, scope_name)
-            SELECT :uid, 'CS Management'
-            WHERE NOT EXISTS (
-                SELECT 1 FROM management_scopes
-                WHERE manager_user_id = :uid AND scope_name = 'CS Management'
-            )
-        """), {"uid": manager})
+        for code in ("CS", "IET"):
+            manager = account(f"{code} Manager", f"{code.lower()}.manager", "management")
+            conn.execute(text("""
+                INSERT INTO management_scopes(manager_user_id, scope_name)
+                SELECT :uid, CAST(:scope AS varchar)
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM management_scopes
+                    WHERE manager_user_id = :uid AND scope_name = :scope
+                )
+            """), {"uid": manager, "scope": f"{code} Management"})
 
         account("Student User", "student", "student")
         account("Second Student", "student2", "student")
@@ -67,4 +69,4 @@ def seed(password: str):
 
 if __name__ == "__main__":
     seed(os.getenv("DEMO_PASSWORD") or getpass("Demo password (12+ characters): "))
-    print("Computer Science demo accounts and categories are ready.")
+    print("Computer Science and IET demo accounts and categories are ready.")

@@ -1,5 +1,5 @@
 import { execFileSync, spawn, spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, watch } from "node:fs";
 import { createConnection } from "node:net";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -45,19 +45,19 @@ function run(command, args, cwd) {
   const child = spawn(command, args, { cwd, env, stdio: "inherit" });
   children.add(child);
   child.once("exit", (code) => {
-    children.delete(child);
-    process.exit(code ?? 1);
+    if (children.delete(child)) process.exit(code ?? 1);
   });
+  return child;
+}
+
+function stopWindowsTree(child) {
+  return spawnSync("taskkill", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore" }).status === 0;
 }
 
 process.on("exit", () => {
   for (const child of children) {
     if (!child.pid) continue;
-    if (windows && child.spawnfile === process.execPath) {
-      // Next.js forks a server process on Windows.
-      const result = spawnSync("taskkill", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore" });
-      if (result.status === 0) continue;
-    }
+    if (windows && stopWindowsTree(child)) continue;
     child.kill("SIGTERM");
   }
 });
@@ -71,8 +71,23 @@ async function ensureApi() {
     if (!existsSync(join("Backend", python))) {
       throw new Error("Set up Backend/.venv as described in README.md or run npm run dev:web for Next.js alone.");
     }
-    // A separate Uvicorn reloader can leave its worker listening after Ctrl+C on Windows.
-    run(python, ["-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"], "Backend");
+    const args = ["-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"];
+    if (windows) {
+      // Uvicorn's Windows reloader sends Ctrl+C to the entire shared console.
+      let api = run(python, args, "Backend");
+      let timer;
+      watch("Backend", (_, file) => {
+        if (!file?.endsWith(".py")) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (!api.pid || !stopWindowsTree(api)) return;
+          children.delete(api);
+          api = run(python, args, "Backend");
+        }, 400);
+      });
+    } else {
+      run(python, [...args, "--reload"], "Backend");
+    }
   }
 
   const deadline = Date.now() + 30000;
@@ -83,6 +98,13 @@ async function ensureApi() {
   const response = await fetch(`${localApi}/health`, { signal: AbortSignal.timeout(10000) });
   if (!response.ok || (await response.json()).status !== "ok") {
     throw new Error("CampusPulse API health check failed. Check PostgreSQL and DATABASE_URL in Backend/.env.");
+  }
+  const departments = await fetch(`${localApi}/room-categories`, { signal: AbortSignal.timeout(10000) });
+  if (departments.status === 404) {
+    throw new Error("The API on port 8000 is outdated. Restart the CampusPulse backend before starting Next.js.");
+  }
+  if (!departments.ok || !(await departments.json()).IET?.["Nimaz Area"]?.length) {
+    throw new Error("Department data is unavailable. Run Alembic upgrade head and seed.py from Backend.");
   }
   console.log("CampusPulse API and database are ready.");
 }

@@ -56,7 +56,7 @@ function Complaints({ user, dashboard = false }) {
           </h2>
           <p className="mt-2 text-sm text-slate-500">
             {faculty ? "Track your reports and submit fixes for complaints assigned to you." :
-              manager ? "Review and manage Computer Science complaints." : "Track your Computer Science complaints."}
+              manager ? "Review and manage complaints assigned to your department." : "Track your complaints across departments."}
           </p>
         </div>
         {!manager && (
@@ -115,7 +115,7 @@ function Complaints({ user, dashboard = false }) {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="hidden bg-slate-50 text-xs uppercase tracking-wide text-slate-500 lg:table-header-group">
-                <tr>{["Complaint", manager || faculty ? "Reporter" : "Manager", "Room", "Date", "Priority", "Status", "Action"].map((label) => (
+                <tr>{["Complaint", manager || faculty ? "Reporter" : "Manager", "Location", "Date", "Priority", "Status", "Action"].map((label) => (
                   <th key={label} className="px-4 py-4 font-semibold">{label}</th>
                 ))}</tr>
               </thead>
@@ -131,7 +131,7 @@ function Complaints({ user, dashboard = false }) {
                       {ticket.extension_pending && <p className="mt-1 text-xs font-semibold text-amber-800">Extension requested</p>}
                     </td>
                     <td>{manager || faculty ? ticket.reporter_name : ticket.manager_name}</td>
-                    <td>{ticket.room || "Not specified"}</td>
+                    <td>{ticket.room || "Not specified"}<p className="text-xs text-slate-500">{ticket.department}</p></td>
                     <td className="whitespace-nowrap">{new Date(ticket.created_at).toLocaleDateString()}</td>
                     <td>{ticket.priority || "Not set"}</td>
                     <td><span className={`inline-block rounded-xl px-3 py-1.5 text-xs font-semibold ${colors[ticket.status]}`}>{ticket.status}</span></td>

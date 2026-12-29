@@ -126,8 +126,8 @@ export default function DashboardHeader({ user, panel, openPanel }) {
           {panel === "Complaint updates" && <Activity notices={notices} openPanel={openPanel} />}
           {panel === "Help" && (
             <div className="space-y-4 text-sm leading-6">
-              <p>{manager ? "In All Complaints, open a new ticket, choose a priority and start review. Then assign a faculty member. You can change the priority during review, active work or after reopening." : "Select Submit Complaint, choose your lab and category, and describe the issue. The CS manager sets the priority during review."}</p>
-              {user.role === "student" && <p>Choose Open lab issues to support a report with “I have this issue too”. You can undo your support. To edit or withdraw your own report, open it in My Complaints while it is New.</p>}
+              <p>{manager ? "In All Complaints, open a new ticket, choose a priority and start review. Then assign a faculty member. You can change the priority during review, active work or after reopening." : "Select Submit Complaint, choose a department, location and category, and describe the issue. The department manager sets the priority during review."}</p>
+              {user.role === "student" && <p>Choose Open issues to support a report with “I have this issue too”. You can undo your support. To edit or withdraw your own report, open it in My Complaints while it is New.</p>}
               {!manager && <p>Attach up to three photos per report. Uncheck the title sharing option if the title contains personal information.</p>}
               {manager && <p>To reject a New complaint or one Under Review, select Reject complaint and enter a reason. The reporter will receive it.</p>}
               <p>Search by complaint number and open the complaint to see its history and any rejection reason.</p>
@@ -135,9 +135,9 @@ export default function DashboardHeader({ user, panel, openPanel }) {
               {manager ? (
                 <p>You can set a deadline when assigning faculty. Choose Review extension to approve or decline a request. For Pending Approval, choose Review &amp; approve to close the complaint or return the fix to faculty with a comment.</p>
               ) : (
-                <p>For your reports, confirm the fix or reopen the complaint. You can rate the service after the CS manager approves the fix.</p>
+                <p>For your reports, confirm the fix or reopen the complaint. You can rate the service after the department manager approves the fix.</p>
               )}
-              {user.role !== "student" && <p>Use Messages to contact {manager ? "faculty members about their reports" : "the CS manager"}.</p>}
+              {user.role !== "student" && <p>Use Messages to contact {manager ? "faculty members about their reports" : "the department manager"}.</p>}
             </div>
           )}
         </Dialog>
